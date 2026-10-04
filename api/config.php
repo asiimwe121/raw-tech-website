@@ -3,15 +3,15 @@
 define('ODOO_URL',      'https://app.rawtechnologyug.com');
 define('ODOO_DB',       'rawtechnologyug.com');
 define('ODOO_USER',     'rawtechtravel@gmail.com');   
-define('ODOO_API_KEY',  '2af6856a1095c6620ff41994e212ef9a88855711');    
+define('ODOO_API_KEY',  'ODOO-API-KEY-HERE'); // Replace with your actual Odoo API key
 
-define('BREVO_API_KEY', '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');   
+define('BREVO_API_KEY', 'BREVO-API-KEY-HERE'); // Replace with your
 define('BREVO_LIST_ID', '2');                         
 
 define('BREVO_SENDER_EMAIL', 'support@rawtechnologyug.com'); 
 define('BREVO_SENDER_NAME',  'RAW Technology');
 
-define('HF_API_TOKEN',  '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');        
+define('HF_API_TOKEN',  'HF-API-TOKEN-HERE'); // Replace with your    
 define('HF_MODEL',      'meta-llama/Llama-3.1-8B-Instruct');
 
 define('SITE_NAME',     'RAW Technology');
@@ -43,17 +43,7 @@ function json_response($data, $code = 200) {
     exit;
 }
 
-// NOTE: This used to call xmlrpc_encode_request()/xmlrpc_decode() against
-// /xmlrpc/2/*. That requires the PHP "xmlrpc" extension, which was removed
-// from PHP core as of PHP 8.0 and is NOT installed by default on most
-// PHP 8+ hosting (incl. typical cPanel setups) unless added via PECL.
-// If it's missing, those calls fatal with "Call to undefined function
-// xmlrpc_encode_request()", PHP returns a raw HTML 500, and every caller
-// (create-lead.php, create-quote.php, create-ticket.php) sees that as a
-// generic "Could not connect to Odoo." — even with fully correct
-// credentials. Using Odoo's JSON-RPC endpoint over cURL avoids that
-// dependency entirely and matches how the rest of this codebase (HF,
-// Brevo) already makes outbound calls.
+
 
 $GLOBALS['ODOO_LAST_ERROR'] = null;
 
@@ -118,9 +108,7 @@ function odoo_connect() {
         [ODOO_DB, ODOO_USER, ODOO_API_KEY, []]
     );
     if (!is_int($result)) {
-        // authenticate() legitimately returns boolean false for bad
-        // credentials, distinct from a transport-level failure (which
-        // odoo_jsonrpc already logged above).
+        
         if ($result === false) {
             error_log('odoo_connect(): Odoo rejected ODOO_USER/ODOO_API_KEY (authenticate returned false).');
         }
