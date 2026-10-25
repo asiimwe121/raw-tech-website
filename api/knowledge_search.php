@@ -173,6 +173,18 @@ function kb_synonyms(): array
         'job' => ['careers', 'join'], 'jobs' => ['careers', 'join'], 'hiring' => ['careers', 'join'],
         'vacancy' => ['careers', 'join'], 'founded' => ['story', 'journey'], 'history' => ['story', 'journey'],
         'team' => ['leadership', 'team'], 'ceo' => ['leadership', 'team'], 'partner' => ['partners'],
+        // other languages (Swahili, French, Luganda) - starter list, add more as you see real questions
+        'bei' => ['pricing', 'price', 'plan'], 'gharama' => ['pricing', 'price', 'plan'], 'prix' => ['pricing', 'price', 'plan'],
+        'tarif' => ['pricing', 'price', 'plan'], 'combien' => ['pricing', 'price'], 'ssente' => ['pricing', 'price'],
+        'gari' => ['vehicle', 'tracking'], 'magari' => ['vehicle', 'tracking'], 'emotoka' => ['vehicle', 'tracking'],
+        'voiture' => ['vehicle', 'tracking'], 'camion' => ['vehicle', 'fleet'], 'flotte' => ['fleet', 'vehicle'],
+        'mafuta' => ['fuel'], 'amafuta' => ['fuel'], 'carburant' => ['fuel'], 'essence' => ['fuel'],
+        'dereva' => ['driver', 'behaviour'], 'madereva' => ['driver', 'behaviour'], 'chauffeur' => ['driver', 'behaviour'],
+        'kufuatilia' => ['tracking', 'gps'], 'ufuatiliaji' => ['tracking', 'gps'], 'suivi' => ['tracking', 'gps'],
+        'wizi' => ['theft', 'tracking'], 'vol' => ['theft', 'tracking'], 'assurance' => ['insurance', 'insurer'], 'bima' => ['insurance', 'insurer'],
+        'intaneti' => ['wifi', 'hotspot'], 'malipo' => ['payment', 'billing'], 'paiement' => ['payment', 'billing'],
+        'msaada' => ['support', 'contact'], 'wasiliana' => ['contact', 'phone', 'email'], 'ofisi' => ['address', 'kampala', 'contact'],
+        'bureau' => ['address', 'kampala', 'contact'], 'nambari' => ['phone', 'contact'],
     ];
 }
 

@@ -1,6 +1,17 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+// Write to a temp file, then rename: a request that reads the cache while it is
+// being written never sees a half-written (truncated) file.
+if (!function_exists('raw_atomic_write')) {
+    function raw_atomic_write($path, $data) {
+        $tmp = $path . '.' . uniqid('', true) . '.tmp';
+        if (@file_put_contents($tmp, $data) === false) { @unlink($tmp); return false; }
+        if (!@rename($tmp, $path)) { @unlink($tmp); return false; }
+        return true;
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     http_response_code(405);
     exit;
@@ -14,7 +25,10 @@ if ($id <= 0) {
 
 // Cache the decoded bytes on disk for an hour so repeat visits to the same
 // post don't round-trip to Odoo just to re-fetch its own cover image.
-$cacheFile = sys_get_temp_dir() . '/raw_blog_image_' . $id . '.bin';
+// ?v= (from write_date) is part of the cache key, so editing the cover image in
+// Odoo is picked up straight away instead of after the 1h cache expires.
+$ver       = isset($_GET['v']) ? preg_replace('/[^a-zA-Z0-9]/', '', (string) $_GET['v']) : '';
+$cacheFile = sys_get_temp_dir() . '/raw_blog_image_' . $id . ($ver !== '' ? '_' . $ver : '') . '.bin';
 if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < 3600) {
     header('Content-Type: ' . (raw_sniff_mime($cacheFile)));
     header('Cache-Control: public, max-age=86400');
@@ -31,7 +45,8 @@ if (!$uid) {
 
 $rows = odoo_call($uid, 'rawtech.blog.post', 'search_read',
     [[ [['id', '=', $id], ['published', '=', true]] ]],
-    ['fields' => ['image'], 'limit' => 1]
+    ['fields' => ['image'], 'limit' => 1],
+    60
 );
 
 if (!is_array($rows) || empty($rows) || empty($rows[0]['image'])) {
@@ -45,7 +60,7 @@ if ($binary === false) {
     exit;
 }
 
-@file_put_contents($cacheFile, $binary, LOCK_EX);
+raw_atomic_write($cacheFile, $binary);
 
 header('Content-Type: ' . raw_sniff_mime_bytes($binary));
 header('Cache-Control: public, max-age=86400');
